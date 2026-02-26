@@ -6,10 +6,10 @@ param(
 $ErrorActionPreference = "Stop"
 Set-Location $ProjectRoot
 
-if (-not $env:IDF_PATH) { throw "IDF_PATH nincs beállítva." }
+if (-not $env:IDF_PATH) { throw "IDF_PATH is not set." }
 
 $configPath = Join-Path $ProjectRoot "project.config\flash_config.csv"
-if (-not (Test-Path $configPath)) { throw "Nem találom: $configPath" }
+if (-not (Test-Path $configPath)) { throw "Not found: $configPath" }
 
 $cfg = @{}
 Import-Csv $configPath | ForEach-Object { $cfg[$_.key] = $_.value }
@@ -18,7 +18,7 @@ $Port = if ($PortOverride -and $PortOverride.Trim().Length -gt 0) { $PortOverrid
 $MonBaud = $cfg["monitor_baud"]
 $BuildDir = $cfg["build_dir"]
 
-if (-not $Port) { throw "Nincs port megadva (config 'port' vagy PortOverride)." }
+if (-not $Port) { throw "No port specified (config 'port' or PortOverride)." }
 if (-not $MonBaud) { $MonBaud = "115200" }
 if (-not $BuildDir) { $BuildDir = "build" }
 
@@ -29,12 +29,12 @@ $elf = Get-ChildItem (Join-Path $ProjectRoot "$BuildDir\*.elf") |
        Select-Object -First 1
 
 if (-not $elf) {
-  throw "Nem találok ELF-et itt: $ProjectRoot\$BuildDir\*.elf (buildelj előbb)."
+  throw "Not found ELF file in: $ProjectRoot\$BuildDir\*.elf (build first)."
 }
 
 $MonitorPy = Join-Path $env:IDF_PATH "tools\idf_monitor.py"
 if (-not (Test-Path $MonitorPy)) {
-  throw "Nem találom: $MonitorPy"
+  throw "Not found: $MonitorPy"
 }
 
 python $MonitorPy -p $Port -b $MonBaud $elf.FullName --force-color

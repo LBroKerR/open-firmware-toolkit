@@ -1,9 +1,0 @@
-{
-  "projects": [
-    {
-      "path": "C:\\munkaterasz\\espidf_test_build_and_flash",
-      "tool": "ESP32"
-    }
-  ],
-  "active": "C:\\munkaterasz\\espidf_test_build_and_flash"
-}

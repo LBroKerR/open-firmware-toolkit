@@ -6,10 +6,10 @@ param(
 $ErrorActionPreference = "Stop"
 Set-Location $ProjectRoot
 
-if (-not $env:IDF_PATH) { throw "IDF_PATH nincs beállítva." }
+if (-not $env:IDF_PATH) { throw "IDF_PATH is not set." }
 
 $configPath = Join-Path $ProjectRoot "project.config\flash_config.csv"
-if (-not (Test-Path $configPath)) { throw "Nem találom: $configPath" }
+if (-not (Test-Path $configPath)) { throw "Not found: $configPath" }
 
 $cfg = @{}
 Import-Csv $configPath | ForEach-Object { $cfg[$_.key] = $_.value }
@@ -18,17 +18,17 @@ $Port = if ($PortOverride -and $PortOverride.Trim().Length -gt 0) { $PortOverrid
 $FlashBaud = $cfg["flash_baud"]
 $BuildDir = $cfg["build_dir"]
 
-if (-not $Port) { throw "Nincs port megadva (config 'port' vagy PortOverride)." }
+if (-not $Port) { throw "No port specified (config 'port' or PortOverride)." }
 if (-not $FlashBaud) { $FlashBaud = "921600" }
 if (-not $BuildDir) { $BuildDir = "build" }
 
 $flasher = Join-Path $ProjectRoot "$BuildDir\flasher_args.json"
 if (-not (Test-Path $flasher)) {
-  throw "Nincs build vagy hiányzik a flasher_args.json: $flasher. Futtass Build-et előbb."
+  throw "No build or missing flasher_args.json: $flasher. Run Build first."
 }
 
 & "$env:IDF_PATH\export.ps1" | Out-Null
 $env:SDKCONFIG_DEFAULTS = "sdkconfig.defaults.auto"
 
 idf.py -B $BuildDir -p $Port -b $FlashBaud flash
-Write-Host "OK: flash kész. (Port=$Port, Baud=$FlashBaud)"
+Write-Host "OK: flash completed. (Port=$Port, Baud=$FlashBaud)"
