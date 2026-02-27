@@ -1,0 +1,13 @@
+{
+  "projects": [
+    {
+      "path": "C:\\munkaterasz\\ESP_enviroment\\esp32_Generative_enivorment_sample\\Trunk\\ESP_enviroment",
+      "tool": "ESP32"
+    },
+    {
+      "path": "C:\\munkaterasz\\espidf_test_build_and_flash",
+      "tool": "ESP32"
+    }
+  ],
+  "active": "C:\\munkaterasz\\ESP_enviroment\\esp32_Generative_enivorment_sample\\Trunk\\ESP_enviroment"
+}

@@ -1,5 +1,6 @@
 param(
-  [Parameter(Mandatory=$true)][string]$ProjectRoot
+  [Parameter(Mandatory=$true)][string]$ProjectRoot,
+  [string]$PortOverride
 )
 
 $ErrorActionPreference = "Stop"
